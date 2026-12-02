@@ -1,7 +1,24 @@
 # Contributing to filesonar
 
 Thanks for taking the time. Bug reports, ideas, documentation fixes and code are all
-welcome.
+welcome, and you do not need to be an expert in search or machine learning to help.
+
+## Where to start
+
+- **Used it and something was off?** Open an issue. For a file it did not find, use the
+  [search missed](https://github.com/yacbln/filesonar/issues/new?template=search_miss.yml)
+  template: what kind of file, what is in it, what you typed. Describe the file; never
+  attach a private one.
+- **Want to write code?** Look at the
+  [good first issue](https://github.com/yacbln/filesonar/labels/good%20first%20issue) and
+  [help wanted](https://github.com/yacbln/filesonar/labels/help%20wanted) labels, or the
+  [Help wanted](README.md#help-wanted) list in the README. Comment on the issue before
+  you start so two people do not do the same work.
+- **Have an idea?** Open a feature request and describe the situation it solves, not
+  only the solution.
+
+Small pull requests are easier to review and get merged sooner. If you are unsure about
+an approach, open a draft pull request early and ask.
 
 ## Getting set up
 

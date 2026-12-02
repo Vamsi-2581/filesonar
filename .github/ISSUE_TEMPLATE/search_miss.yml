@@ -1,0 +1,34 @@
+name: Search missed a file
+description: A search that should have found something did not, or ranked the wrong file first.
+labels: ["search quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are how search gets better. Describe the file; please do not attach
+        a private file.
+  - type: input
+    id: query
+    attributes:
+      label: What you searched for
+      placeholder: '"receipt for the dishwasher"'
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file you expected
+      description: Kind of file (PDF, phone photo, scan, voice memo, ...), what is in it, and roughly where it is.
+      placeholder: A phone photo of a paper receipt from an appliance store, in Pictures/Camera.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What came back instead
+      description: The first few results, or "nothing". `filesonar search "..." --json` shows why each one matched.
+  - type: input
+    id: version
+    attributes:
+      label: filesonar version and models
+      placeholder: filesonar 0.4.0, embeddinggemma, qwen2.5vl:7b

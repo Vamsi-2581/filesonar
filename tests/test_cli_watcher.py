@@ -141,3 +141,39 @@ def test_index_progress_is_quiet_by_default(config_file, home, fake_models, caps
     assert cli.main(["-c", str(config_file), "index"]) == 0
     err = capsys.readouterr().err
     assert err.count("files read") == 2  # at 50 and 100
+
+
+class _Out:
+    def __init__(self, tty):
+        self.tty = tty
+
+    def isatty(self):
+        return self.tty
+
+
+def _hits():
+    from filesonar.search import Hit
+
+    snippet = "Form W-2 Wage and Tax Statement 2022 Employer: Brightline Logistics " * 3
+    local = Hit("/home/sam/a.pdf", "a.pdf", "pdf", 1.0, "2024-01-02", 10, 2, "text", snippet, None)
+    drive = Hit("id1", "w2.pdf", "pdf", 0.5, "2023-02-18", 10, None, "ocr", "W-2", None,
+                source="drive", location="My Drive/Taxes")  # fmt: skip
+    return [local, drive]
+
+
+def test_search_output_piped_is_plain():
+    text = cli.format_hits(_hits(), _Out(tty=False))
+    assert "\033[" not in text
+    assert text.startswith("1. /home/sam/a.pdf p.2\n   pdf, 2024-01-02, matched in text\n")
+    assert "2. Google Drive: My Drive/Taxes/w2.pdf\n" in text
+
+
+def test_search_output_on_a_terminal_is_colored_and_wrapped(monkeypatch):
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    monkeypatch.setattr("shutil.get_terminal_size", lambda: os.terminal_size((60, 20)))
+    text = cli.format_hits(_hits(), _Out(tty=True))
+    assert "\033[1m/home/sam/a.pdf p.2\033[0m" in text
+    plain = [line for line in text.splitlines() if "\033" not in line]
+    assert all(len(line) < 60 and (not line or line.startswith("   ")) for line in plain)
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert "\033[" not in cli.format_hits(_hits(), _Out(tty=True))

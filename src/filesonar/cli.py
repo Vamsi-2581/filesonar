@@ -233,12 +233,41 @@ def cmd_search(cfg: Config, args: argparse.Namespace) -> int:
         return 0
     if searcher.last_confidence == "low":
         print("nothing clearly matches; the closest files are:\n")
+    print(format_hits(hits, sys.stdout), end="")
+    return 0
+
+
+def format_hits(hits, out) -> str:
+    """Search results as text. On a terminal: colors (unless NO_COLOR is set) and
+    snippets wrapped at word boundaries to the terminal's width."""
+    import os
+    import shutil
+    import textwrap
+
+    tty = out.isatty()
+    color = tty and not os.environ.get("NO_COLOR")
+
+    def style(code: str, text: str) -> str:
+        return f"\033[{code}m{text}\033[0m" if color else text
+
+    width = shutil.get_terminal_size().columns if tty else 0
+    lines = []
     for n, hit in enumerate(hits, 1):
         page = f" p.{hit.page}" if hit.page else ""
-        where = f"Google Drive: {hit.location}/{hit.name}" if hit.source == "drive" else hit.path
-        print(f"{n}. {where}{page}\n   {hit.kind}, {hit.modified}, matched in {hit.matched_in}")
-        print(f"   {hit.snippet}\n")
-    return 0
+        if hit.source == "drive":
+            where = style("36", "Google Drive: ") + style("1", f"{hit.location}/{hit.name}{page}")
+        else:
+            where = style("1", hit.path + page)
+        lines.append(f"{style('1', f'{n}.')} {where}")
+        lines.append(style("2", f"   {hit.kind}, {hit.modified}, matched in {hit.matched_in}"))
+        if width > 20:
+            lines += textwrap.wrap(
+                hit.snippet, width - 1, initial_indent="   ", subsequent_indent="   "
+            ) or ["   "]
+        else:
+            lines.append(f"   {hit.snippet}")
+        lines.append("")
+    return "".join(line + "\n" for line in lines)
 
 
 def cmd_status(cfg: Config) -> int:

@@ -69,6 +69,8 @@ names say nothing about their content (`IMG_2041.jpg`, `scan0003.pdf`).
 7. When the user wants a Drive file on their computer ("download it", "save it to my
    laptop"), call `save_to_computer`. It saves into their Downloads folder without
    overwriting anything, or tells you the file is already on the computer.
+   If they only asked you to find a Drive file, say where it is and offer both: send it
+   here, or save it to their computer.
 
 ## Rules
 

@@ -8,3 +8,5 @@ htmlcov/
 dist/
 build/
 *.sqlite3*
+demo/chat/node_modules/
+demo/chat/demo.mp4

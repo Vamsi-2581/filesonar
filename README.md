@@ -1,9 +1,14 @@
+![Asking OpenClaw on WhatsApp for files: filesonar sends a receipt photo, beach photos and a voice memo from the laptop, offers a Google Drive link for an 80 MB video, and saves a W-2 from Google Drive to the laptop](demo/demo.gif)
+
 # filesonar
 
 [![CI](https://github.com/yacbln/filesonar/actions/workflows/ci.yml/badge.svg)](https://github.com/yacbln/filesonar/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/filesonar.svg)](https://pypi.org/project/filesonar/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yacbln/filesonar/blob/main/LICENSE)
 
 **Search your files by what is inside them — privately, on your own machine — and let your AI agent do it for you.**
+
+filesonar is young and built in the open. If you try it, tell us what it missed; if you code, there is a [list of things to pick up](#help-wanted).
 
 Your file manager searches by file name. That is fine until you need "the PDF with the car insurance renewal" or "that photo of the red bike by the lake" and have no idea what either file is called. filesonar reads your documents, PDFs, scans, screenshots and photos once, remembers what they contain, and answers questions in plain language:
 
@@ -342,23 +347,59 @@ pipx uninstall filesonar
 - [x] `share_file`: a private Drive link to a laptop file, uploading only if it is not in Drive yet
 - [x] Audio and video: speech, key frames, duration and dates
 - [x] Slides, spreadsheets, OpenDocument and e-books (`.pptx`, `.xlsx`, `.odt`, `.ods`, `.odp`, `.epub`)
-- [ ] Older Office formats (`.doc`, `.xls`, `.ppt`)
 - [ ] macOS support
 - [ ] Windows support (WSL may already work)
+- [ ] Older Office formats (`.doc`, `.xls`, `.ppt`)
 
-Ideas and pull requests are welcome.
+## Help wanted
+
+filesonar is a small project and gets better with every person who uses it on their own
+files. You do not need to write code to help.
+
+**Without writing code**
+
+- **Tell us what it missed.** A search that should have found a file and did not is the
+  most useful report there is. [Open a "search missed" issue](https://github.com/yacbln/filesonar/issues/new?template=search_miss.yml):
+  describe the file and what you typed. Never attach the file itself.
+- **Try it with your agent and chat app** (Telegram, Signal, Cursor, Claude Desktop, …)
+  and tell us what worked and what you had to change.
+- **Try it in another language.** OCR, speech and search are tested mostly in English
+  and a little French.
+
+**With code**
+
+- **macOS**: the watcher already uses `watchdog`; setup needs a launchd agent instead
+  of the systemd service, and someone to test it on a Mac.
+- **Windows**, natively rather than through WSL.
+- **Older Office formats** (`.doc`, `.xls`, `.ppt`) without pulling in LibreOffice.
+- **Search quality**: near misses ("COVID test result" when only other blood tests
+  exist), vague searches and ordinals ("the first paycheck of the year"). The
+  [benchmark](benchmark/README.md) tells you whether a change helped.
+- **A harder benchmark**: more families, other languages, searches written by people who
+  did not build the files.
+- **Packaging**: Homebrew, AUR, Nix.
+
+Issues labelled [good first issue](https://github.com/yacbln/filesonar/labels/good%20first%20issue)
+are small and well described; [help wanted](https://github.com/yacbln/filesonar/labels/help%20wanted)
+are bigger. If you want to take something on, say so in the issue so nobody does it twice.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/yacbln/filesonar/blob/main/CONTRIBUTING.md). The short version:
+[CONTRIBUTING.md](https://github.com/yacbln/filesonar/blob/main/CONTRIBUTING.md) has the
+details. The short version:
 
 ```bash
+git clone https://github.com/yacbln/filesonar && cd filesonar
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 pytest              # fast suite, no models needed
 pytest -m ollama    # end-to-end against your local Ollama
 ruff check . && ruff format --check .
 ```
+
+Pull requests of any size are welcome, from a typo to a new file format. For anything
+bigger than a bug fix, opening an issue first saves you work if the direction needs
+discussing.
 
 ## License
 

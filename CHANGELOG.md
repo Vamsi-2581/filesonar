@@ -6,6 +6,15 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+- `filesonar search` in a terminal shows results in color, with snippets wrapped at word
+  boundaries. Piped output and `--json` are unchanged; `NO_COLOR` turns color off.
+- The agent skill: when asked only to find a Google Drive file, the agent says where it
+  is and offers to send it in the chat or save it to the computer.
+- A demo at the top of the README: OpenClaw on WhatsApp using filesonar on mock files
+  (`demo/`, with how to make it again).
+- Issue templates (including one for searches that missed), a pull request checklist, a
+  code of conduct and a "Help wanted" list in the README.
+
 ## [0.4.0] - 2026-11-27
 
 - **New default embedding model: `embeddinggemma`** (621 MB). On the benchmark it puts
