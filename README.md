@@ -163,6 +163,12 @@ openclaw mcp probe filesonar
 
 `filesonar setup` does this for you, and also installs a [skill](https://github.com/yacbln/filesonar/blob/main/src/filesonar/skill/SKILL.md) that teaches OpenClaw when to use these tools (into `~/.openclaw/workspace/skills/filesonar/`). If your gateway runs elsewhere or hot reload is off, reload or restart it afterwards. If `openclaw` on your `PATH` is not the one your gateway runs, point setup at the right one: `filesonar setup --openclaw /path/to/openclaw`.
 
+The skill is also on [ClawHub](https://clawhub.ai), OpenClaw's skill registry. To install or update it on its own:
+
+```sh
+openclaw skills install filesonar
+```
+
 ### Claude Code
 
 ```bash
