@@ -6,7 +6,7 @@
 [![PyPI](https://img.shields.io/pypi/v/filesonar.svg)](https://pypi.org/project/filesonar/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yacbln/filesonar/blob/main/LICENSE)
 
-**Search your files by what is inside them — privately, on your own machine — and let your AI agent do it for you.**
+**Search your files by what is inside them, privately on your own machine, and let your AI agent do it for you.**
 
 filesonar is young and built in the open. If you try it, tell us what it missed; if you code, there is a [list of things to pick up](#help-wanted).
 
@@ -21,11 +21,11 @@ $ filesonar search "automobile coverage"
 
 Notice the query shares no words with the file. filesonar combines classic keyword search with meaning-based search, so both "invoice 4471" and "that bill from the hardware store" work.
 
-It also runs as an [MCP](https://modelcontextprotocol.io) server, so an agent such as [OpenClaw](https://openclaw.ai), Claude Code or Cursor can search your files when you ask it to — from your phone, if your agent lives in Telegram or WhatsApp.
+It also runs as an [MCP](https://modelcontextprotocol.io) server, so an agent such as [OpenClaw](https://openclaw.ai), Claude Code or Cursor can search your files when you ask it to, even from your phone if your agent lives in Telegram or WhatsApp.
 
 Everything runs locally through [Ollama](https://ollama.com). No file, no snippet and no query ever leaves your computer, unless you point filesonar at a model server elsewhere or turn on Google Drive.
 
-Optionally, it can also index your [Google Drive](#google-drive) — the files are downloaded and understood on your machine, just like local ones — and hand out a private Drive link to a file on your laptop.
+Optionally, it can also index your [Google Drive](#google-drive) and hand out a private Drive link to a file on your laptop. Drive files are downloaded and understood on your machine, just like local ones.
 
 ## What it understands
 
@@ -99,7 +99,7 @@ filesonar setup
 
 `uv tool install filesonar` works too, if you use [uv](https://docs.astral.sh/uv/).
 
-`setup` asks a few questions and does the rest. Each step checks first and only changes what is missing, so it is safe to run again — and running it after `pipx upgrade filesonar` is how an upgrade takes effect. It:
+`setup` asks a few questions and does the rest. Each step checks first and only changes what is missing, so it is safe to run again. Running it after `pipx upgrade filesonar` is also how an upgrade takes effect. It:
 
 1. checks that Ollama runs, and downloads the text model `embeddinggemma` (621 MB). It offers the vision model `qwen2.5vl:7b` that describes photos (about 6 GB, best with a GPU);
 2. checks for [Tesseract](https://github.com/tesseract-ocr/tesseract), which reads text in scans and screenshots, and prints the install command if it is missing (`sudo apt install tesseract-ocr`; add `tesseract-ocr-fra`, `-ara`, … for other languages). Setup never runs `sudo` itself;
@@ -180,7 +180,7 @@ Add `"--config", "/path/to/config.toml"` before `"serve"` if your config is not 
 
 ## Google Drive
 
-filesonar can index the files in your Google Drive and keep up with changes, so "find the lease" also finds the copy you only have in Drive. File contents are downloaded to your computer and processed there by the same local models; only Drive's own API is contacted. Photos are described from Drive's preview image (no need to download a 6 MB original), and files that are already on your computer — say, photos synced to Drive — are recognised by their checksum and never downloaded at all.
+filesonar can index the files in your Google Drive and keep up with changes, so "find the lease" also finds the copy you only have in Drive. File contents are downloaded to your computer and processed there by the same local models; only Drive's own API is contacted. Photos are described from Drive's preview image (no need to download a 6 MB original), and files that are already on your computer (photos synced to Drive, say) are recognised by their checksum and never downloaded at all.
 
 After the first sync, filesonar uses Drive's [change feed](https://developers.google.com/drive/api/guides/manage-changes): `filesonar watch` asks "what changed?" every few minutes, which is one cheap request when nothing did. The Drive API is free for this kind of personal use.
 
@@ -191,7 +191,7 @@ filesonar does not ship a shared Google app; you create your own, so your access
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a project (any name, e.g. "filesonar").
 2. **APIs & Services → Library**: search for **Google Drive API** and enable it.
 3. **Google Auth Platform** (formerly *OAuth consent screen*): click **Get started**, enter an app name (e.g. "filesonar") and your email, and choose **External**.
-4. **Audience**: add your own Google account under **Test users**. Apps in *Testing* get sign-ins that expire after 7 days (filesonar then asks you to run `filesonar drive login` again). To avoid that, fill in **Branding** — app name, support email, a homepage and a privacy policy URL; this repository and its [`PRIVACY.md`](https://github.com/yacbln/filesonar/blob/main/PRIVACY.md) are fine — and click **Publish app** so the app is *In production*. You do not need Google's verification for your own use.
+4. **Audience**: add your own Google account under **Test users**. Apps in *Testing* get sign-ins that expire after 7 days (filesonar then asks you to run `filesonar drive login` again). To avoid that, fill in **Branding** (app name, support email, a homepage and a privacy policy URL; this repository and its [`PRIVACY.md`](https://github.com/yacbln/filesonar/blob/main/PRIVACY.md) are fine) and click **Publish app** so the app is *In production*. You do not need Google's verification for your own use.
 5. **Clients → Create client**, application type **Desktop app** (not *Web application*, and leave *"Use this client for an AI-powered agent"* unticked). Download the JSON file and keep it private.
 6. Sign in and turn Drive on:
 
@@ -276,10 +276,10 @@ If you switch `embedding_model`, run `filesonar index --reembed`: it computes th
 filesonar reads your personal files, so it is built to be boring and predictable:
 
 - **Local only by default.** It talks to one server: the Ollama address in your config, which must be on this machine unless you set `allow_remote_host = true`. It ignores `HTTP_PROXY`-style variables for that, has no telemetry and makes no other network requests.
-- **Google Drive is opt-in and contacts only Google.** With `[drive] enabled = true`, filesonar talks to `googleapis.com` (the Drive API and sign-in) and to the `googleusercontent.com` preview links the Drive API hands out — nothing else. Drive files are processed on your machine, never sent anywhere. Sign-in uses Google's flow for installed apps (PKCE, random `state`, a one-shot listener on `127.0.0.1`); the refresh token lives in a `0600` file and is never logged. Uploads happen only through `share_file`, only for indexed files, only into one folder that filesonar created, and the Drive permission filesonar asks for (`drive.file`) cannot change or delete files it did not create.
+- **Google Drive is opt-in and contacts only Google.** With `[drive] enabled = true`, filesonar talks to `googleapis.com` (the Drive API and sign-in) and to the `googleusercontent.com` preview links the Drive API hands out, and nothing else. Drive files are processed on your machine, never sent anywhere. Sign-in uses Google's flow for installed apps (PKCE, random `state`, a one-shot listener on `127.0.0.1`); the refresh token lives in a `0600` file and is never logged. Uploads happen only through `share_file`, only for indexed files, only into one folder that filesonar created, and the Drive permission filesonar asks for (`drive.file`) cannot change or delete files it did not create.
 - **Secrets are never indexed.** SSH and GPG keys, password stores, cloud credentials, browser profiles, crypto wallets, `.env` files, `*.pem`/`*.key` files and similar are always skipped. This list is built in and cannot be switched off by the config.
 - **No symlink surprises.** Symbolic links are never followed, and a file whose real location is outside your indexed folders is skipped.
-- **The agent only sees the index.** The MCP server never opens a path that is not in the index, returns short snippets (and at most a 2,000-character preview), and tells the agent to treat file contents as data rather than instructions — a defence against documents that try to give orders to AI assistants.
+- **The agent only sees the index.** The MCP server never opens a path that is not in the index, returns short snippets (and at most a 2,000-character preview), and tells the agent to treat file contents as data rather than instructions. That is a defence against documents that try to give orders to AI assistants.
 - **`prepare_file` can only copy, and only into its outbox.** It copies files that are in the index and still allowed by your config, reads them without following symlinks, writes `0600` copies into `0700` folders inside `outbox_dir`, never writes through a symlink, and only ever deletes its own copies older than 24 hours. Your original files are never modified. The outbox is never indexed.
 - **Recordings stay on your machine.** Speech and sounds are recognised locally; the speech and sound models are downloaded once during setup (from Hugging Face) and indexing never goes online. Videos in Google Drive are described from Drive's preview image and details, without downloading them.
 - **GPS coordinates are not stored.** Photo dates and camera models are, locations are not.
@@ -309,7 +309,7 @@ Found a problem? Please see [SECURITY.md](https://github.com/yacbln/filesonar/bl
 
 ## Performance
 
-Embedding text is near-instant (well under 0.1 s per chunk on a desktop GPU). Describing a photo is the slow step, and it is much faster when the vision model fits entirely in video memory. If your GPU is busy with other models — for example the model your agent runs on — Ollama splits the vision model between GPU and CPU and captions slow down to several seconds per photo. Options:
+Embedding text is near-instant (well under 0.1 s per chunk on a desktop GPU). Describing a photo is the slow step, and it is much faster when the vision model fits entirely in video memory. If your GPU is busy with other models, for example the one your agent runs on, Ollama splits the vision model between GPU and CPU and captions slow down to several seconds per photo. Options:
 
 - run the first big index when the GPU is free (overnight), or
 - use a smaller vision model such as `qwen2.5vl:3b`, or
@@ -320,10 +320,10 @@ Images that could not be captioned are retried automatically the next time the v
 ## Troubleshooting
 
 - **`filesonar doctor`** shows what is missing.
-- **"meaning-based search unavailable"** — Ollama is not running or the embedding model is not pulled.
-- **Photos suddenly take 10+ seconds each** — Ollama loaded the vision model while video memory was short and split it between GPU and CPU; it stays split until reloaded. `filesonar doctor` warns about this. Free some GPU memory and run `ollama stop qwen2.5vl:7b`; the next photo loads it fully onto the GPU.
-- **A file is not found** — check that its folder is in `roots`, that it is not excluded or hidden, and `filesonar status` for errors. `filesonar -v index` prints every file it reads.
-- **Indexing stops when you log out of a server** — user services end with your session unless lingering is on: `sudo loginctl enable-linger $USER` (setup points this out on machines without a desktop).
+- **"meaning-based search unavailable":** Ollama is not running or the embedding model is not pulled.
+- **Photos suddenly take 10+ seconds each.** Ollama loaded the vision model while video memory was short and split it between GPU and CPU; it stays split until reloaded. `filesonar doctor` warns about this. Free some GPU memory and run `ollama stop qwen2.5vl:7b`; the next photo loads it fully onto the GPU.
+- **A file is not found.** Check that its folder is in `roots`, that it is not excluded or hidden, and `filesonar status` for errors. `filesonar -v index` prints every file it reads.
+- **Indexing stops when you log out of a server.** User services end with your session unless lingering is on: `sudo loginctl enable-linger $USER` (setup points this out on machines without a desktop).
 
 ## Upgrade and uninstall
 

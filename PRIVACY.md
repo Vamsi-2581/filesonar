@@ -12,8 +12,8 @@ account or server, and the people who write filesonar never receive any of your 
 ## What it does with it
 
 Everything is processed on your computer, by the AI models you run there (Ollama, and
-for audio and video an optional speech-recognition model). The result — extracted text,
-descriptions of photos and videos, transcripts of what is said, and metadata — is stored in a private
+for audio and video an optional speech-recognition model). The result (extracted text,
+descriptions of photos and videos, transcripts of what is said, and metadata) is stored in a private
 index file in your own data folder (`~/.local/share/filesonar/` by default), readable
 only by your user account. You can delete it at any time.
 
@@ -39,8 +39,8 @@ other data is ever sent there.
 When you enable Google Drive, filesonar uses an OAuth client that **you** create in your
 own Google Cloud project, and asks Google for two permissions:
 
-- `drive.readonly` — to list and read your Drive files so they can be indexed locally;
-- `drive.file` — to create the one folder and the files that `share_file` uploads when
+- `drive.readonly`: to list and read your Drive files so they can be indexed locally;
+- `drive.file`: to create the one folder and the files that `share_file` uploads when
   you ask for a link. This permission cannot change or delete files filesonar did not
   create.
 
@@ -57,8 +57,8 @@ including the Limited Use requirements.
 
 If you connect filesonar to an AI agent (OpenClaw, Claude Code, Cursor, ...), that
 agent receives search results and short excerpts from your files when it asks for them.
-What the agent then does with them — including sending them to the AI model provider
-it uses — is governed by that agent's and that provider's privacy policies, not this
+What the agent then does with them, including sending them to the AI model provider
+it uses, is governed by that agent's and that provider's privacy policies, not this
 one.
 
 ## Contact
