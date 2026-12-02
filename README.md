@@ -1,10 +1,13 @@
-![Asking OpenClaw on WhatsApp for files: filesonar sends a receipt photo, beach photos and a voice memo from the laptop, offers a Google Drive link for an 80 MB video, and saves a W-2 from Google Drive to the laptop](demo/demo.gif)
+![Asking OpenClaw on WhatsApp for files: filesonar sends a receipt photo, beach photos and a voice memo from the laptop, offers a Google Drive link for an 80 MB video, and saves a W-2 from Google Drive to the laptop](https://raw.githubusercontent.com/yacbln/filesonar/main/demo/demo.gif)
 
 # filesonar
 
 [![CI](https://github.com/yacbln/filesonar/actions/workflows/ci.yml/badge.svg)](https://github.com/yacbln/filesonar/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/filesonar.svg)](https://pypi.org/project/filesonar/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yacbln/filesonar/blob/main/LICENSE)
+[![filesonar on Glama](https://glama.ai/mcp/servers/yacbln/filesonar/badge)](https://glama.ai/mcp/servers/yacbln/filesonar)
+
+<!-- mcp-name: io.github.yacbln/filesonar -->
 
 **Search your files by what is inside them, privately on your own machine, and let your AI agent do it for you.**
 
@@ -46,7 +49,7 @@ With [Google Drive](#google-drive) enabled, the same goes for files in your Driv
 
 ## How well it finds things
 
-On a [benchmark](benchmark/README.md) of about 1,000 realistic personal files (bills,
+On a [benchmark](https://github.com/yacbln/filesonar/blob/main/benchmark/README.md) of about 1,000 realistic personal files (bills,
 statements, receipts photographed on a phone, scans, handwritten notes, photos, voice
 memos, recordings, videos) and 420 searches phrased the way people ask, filesonar puts
 the right file in its top 3 **98%** of the time, and first **94%** of the time.
@@ -67,7 +70,7 @@ Right file in the top 3. For 20 searches for things that are not there ("boat
 registration"), filesonar says that nothing clearly matches 80% of the time; it wrongly
 says so for 1.5% of searches whose file it ranked first. Full results, including
 keyword-only and meaning-only search, are in
-[benchmark/results/REPORT.md](benchmark/results/REPORT.md); you can run it yourself with
+[benchmark/results/REPORT.md](https://github.com/yacbln/filesonar/blob/main/benchmark/results/REPORT.md); you can run it yourself with
 `python benchmark/run.py`.
 
 What it does not do well yet:
@@ -374,7 +377,7 @@ files. You do not need to write code to help.
 - **Older Office formats** (`.doc`, `.xls`, `.ppt`) without pulling in LibreOffice.
 - **Search quality**: near misses ("COVID test result" when only other blood tests
   exist), vague searches and ordinals ("the first paycheck of the year"). The
-  [benchmark](benchmark/README.md) tells you whether a change helped.
+  [benchmark](https://github.com/yacbln/filesonar/blob/main/benchmark/README.md) tells you whether a change helped.
 - **A harder benchmark**: more families, other languages, searches written by people who
   did not build the files.
 - **Packaging**: Homebrew, AUR, Nix.

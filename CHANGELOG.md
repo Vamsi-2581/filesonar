@@ -6,6 +6,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
 - `filesonar search` in a terminal shows results in color, with snippets wrapped at word
   boundaries. Piped output and `--json` are unchanged; `NO_COLOR` turns color off.
 - The agent skill: when asked only to find a Google Drive file, the agent says where it
@@ -14,6 +16,9 @@ All notable changes are listed here. The format follows
   (`demo/`, with how to make it again).
 - Issue templates (including one for searches that missed), a pull request checklist, a
   code of conduct and a "Help wanted" list in the README.
+- Listed in the official MCP Registry as `io.github.yacbln/filesonar` (`server.json`);
+  each release updates the entry from GitHub Actions.
+- The README works on PyPI too: the demo and benchmark links are absolute.
 
 ## [0.4.0] - 2026-11-27
 
