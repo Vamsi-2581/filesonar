@@ -5,7 +5,7 @@
 [![CI](https://github.com/yacbln/filesonar/actions/workflows/ci.yml/badge.svg)](https://github.com/yacbln/filesonar/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/filesonar.svg)](https://pypi.org/project/filesonar/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yacbln/filesonar/blob/main/LICENSE)
-[![filesonar on Glama](https://glama.ai/mcp/servers/yacbln/filesonar/badge)](https://glama.ai/mcp/servers/yacbln/filesonar)
+[![filesonar on Glama](https://glama.ai/mcp/servers/yacbln/filesonar/badges/score.svg)](https://glama.ai/mcp/servers/yacbln/filesonar)
 
 <!-- mcp-name: io.github.yacbln/filesonar -->
 
