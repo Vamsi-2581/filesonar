@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Google Drive sync no longer counts a file as moved when only its modified date
+  changes and its content and folder are the same; it is reported as unchanged.
+
 ## [0.5.0] - 2026-12-02
 
 - `filesonar search` in a terminal shows results in color, with snippets wrapped at word

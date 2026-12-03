@@ -261,17 +261,18 @@ class DriveIndexer:
         if row is not None and not self.local._needs_reread(row):
             same = row["md5"] == md5 if md5 else row["mtime"] == mtime
             if same and row["status"] != "error":
-                if (row["name"], row["location"], row["link"], row["mtime"]) != (
-                    name,
-                    location,
-                    link,
-                    mtime,
-                ):
+                # move فقط وقتی مکان/نام/لینک عوض شده باشد، نه تاریخ
+                if (row["name"], row["location"], row["link"]) != (name, location, link):
                     self.db.update_remote_meta(
                         row["id"], name=name, location=location, link=link, mtime=mtime
                     )
                     report.moved += 1
                 else:
+                    # فقط تاریخ عوض شده → متادیتا را به‌روز کن ولی move نشمار
+                    if row["mtime"] != mtime:
+                        self.db.update_remote_meta(
+                            row["id"], name=name, location=location, link=link, mtime=mtime
+                        )
                     report.unchanged += 1
                 return
 
